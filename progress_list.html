@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Body Progress</title>
+
+<style>
+body {
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #0f2027, #2c5364);
+    color: white;
+    padding: 20px;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* Title */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Button */
+.btn {
+    background: linear-gradient(to right, #0072ff, #00c6ff);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: linear-gradient(to right, #005bea, #00aaff);
+    transform: scale(1.05);
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: rgba(0,0,0,0.6);
+}
+
+tr:nth-child(even) {
+    background: rgba(255,255,255,0.05);
+}
+
+tr:hover {
+    background: rgba(255,255,255,0.2);
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>📊 Body Progress</h2>
+
+<!-- ✅ Add Progress Button -->
+<div style="text-align: right; margin-bottom: 15px;">
+    <a href="{% url 'add_progress' %}" class="btn">➕ Add Progress</a>
+</div>
+
+<div class="card">
+
+<table>
+<tr>
+    <th>Member</th>
+    <th>Date</th>
+    <th>Weight (kg)</th>
+    <th>BMI</th>
+    <th>Body Fat %</th>
+    <th>Goal</th>
+</tr>
+
+{% for p in data %}
+<tr>
+    <td>{{ p.member.name }}</td>
+    <td>{{ p.date }}</td>
+    <td>{{ p.weight }}</td>
+    <td>{{ p.bmi }}</td>
+    <td>{{ p.body_fat }}</td>
+    <td>{{ p.goal }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Workout History</title>
+
+<style>
+body {
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+    color: white;
+    padding: 20px;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2 {
+    text-align: center;
+}
+
+a {
+    color: yellow;
+    text-decoration: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: rgba(0,0,0,0.5);
+}
+
+button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    background: red;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🏋️ Workout History</h2>
+
+<a href="{% url 'add_workout' %}">➕ Add Workout</a>
+
+<div class="card">
+
+<table>
+<tr>
+<th>Member</th>
+<th>Date</th>
+<th>Exercise</th>
+<th>Category</th>
+<th>Sets</th>
+<th>Reps</th>
+<th>Weight</th>
+<th>Action</th>
+</tr>
+
+{% for w in workouts %}
+<tr>
+<td>{{ w.member.name }}</td>
+<td>{{ w.date }}</td>
+<td>{{ w.exercise_name }}</td>
+<td>{{ w.category }}</td>
+<td>{{ w.sets }}</td>
+<td>{{ w.reps }}</td>
+<td>{{ w.weight }}</td>
+<td>
+<form method="POST" action="{% url 'delete_workout' w.id %}">
+{% csrf_token %}
+<button type="submit">Delete</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

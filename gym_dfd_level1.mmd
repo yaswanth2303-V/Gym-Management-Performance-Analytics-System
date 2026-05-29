@@ -1,0 +1,91 @@
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#d1fae5', 'primaryBorderColor': '#059669', 'lineColor': '#334155', 'fontSize': '13px'}}}%%
+flowchart LR
+    %% ── External Entities ───────────────────────────────────────────
+    Admin["👤  Admin"]
+    Member["👤  Member"]
+    Trainer["👤  Trainer"]
+
+    %% ── Processes ───────────────────────────────────────────────────
+    P1(("1.0\nAuthentication\n& Auth"))
+    P2(("2.0\nMember\nManagement"))
+    P3(("3.0\nTrainer\nManagement"))
+    P4(("4.0\nPlan\nManagement"))
+    P5(("5.0\nAttendance\nTracking"))
+    P6(("6.0\nWorkout &\nProgress"))
+    P7(("7.0\nPayment\nProcessing"))
+    P8(("8.0\nReports &\nAnalytics"))
+
+    %% ── Data Stores ─────────────────────────────────────────────────
+    DS1[("DS1\nUser DB")]
+    DS2[("DS2\nMember\nRecords")]
+    DS3[("DS3\nTrainer\nRecords")]
+    DS4[("DS4\nPlan\nRecords")]
+    DS5[("DS5\nAttendance\nRecords")]
+    DS6[("DS6\nWorkout\nRecords")]
+    DS7[("DS7\nPayment\nRecords")]
+
+    %% ── Input Flows ─────────────────────────────────────────────────
+    Admin   -->|"Credentials"| P1
+    Member  -->|"Credentials"| P1
+    Trainer -->|"Credentials"| P1
+
+    Admin   -->|"Member Data"| P2
+    Admin   -->|"Trainer Data"| P3
+    Admin   -->|"Plan Details"| P4
+
+    Member  -->|"Check-in Request"| P5
+    Member  -->|"Workout Logs"| P6
+    Member  -->|"Payment Info"| P7
+
+    Trainer -->|"Session Data"| P3
+    Trainer -->|"Progress Notes"| P6
+
+    %% ── Process ↔ Data Store ────────────────────────────────────────
+    P1 <-->|"Auth Data"| DS1
+    P2 <-->|"Member Info"| DS2
+    P3 <-->|"Trainer Info"| DS3
+    P4 <-->|"Plan Info"| DS4
+    P5 <-->|"Check-in Records"| DS5
+    P6 <-->|"Exercise Data"| DS6
+    P7 <-->|"Transaction Data"| DS7
+
+    %% ── Process Interconnections ────────────────────────────────────
+    P4 -->|"Assigned Plan"| P2
+    P3 -->|"Trainer Assignment"| P2
+
+    %% ── Data Stores → Reports ───────────────────────────────────────
+    DS2 -->|"Member Data"| P8
+    DS5 -->|"Attendance Data"| P8
+    DS6 -->|"Workout Data"| P8
+    DS7 -->|"Revenue Data"| P8
+
+    %% ── Output Flows ────────────────────────────────────────────────
+    P8 -->|"Analytics & Reports"| Admin
+    P2 -->|"Membership Details"| Member
+    P5 -->|"Attendance Confirmation"| Member
+    P6 -->|"Progress Report"| Member
+    P7 -->|"Receipt / Invoice"| Member
+    P3 -->|"Member Assignments"| Trainer
+    P8 -->|"Workload Reports"| Trainer
+
+    %% ── Styles ──────────────────────────────────────────────────────
+    style Admin   fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a,font-weight:bold
+    style Member  fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d,font-weight:bold
+    style Trainer fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f,font-weight:bold
+
+    style P1 fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764
+    style P2 fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764
+    style P3 fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764
+    style P4 fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764
+    style P5 fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764
+    style P6 fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764
+    style P7 fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764
+    style P8 fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764
+
+    style DS1 fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#713f12
+    style DS2 fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#713f12
+    style DS3 fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#713f12
+    style DS4 fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#713f12
+    style DS5 fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#713f12
+    style DS6 fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#713f12
+    style DS7 fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#713f12

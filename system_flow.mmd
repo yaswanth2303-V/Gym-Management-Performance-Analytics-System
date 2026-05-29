@@ -1,0 +1,61 @@
+flowchart TD
+    %% User Roles
+    Admin([Admin])
+    TrainerUser([Trainer])
+    MemberUser([Member])
+
+    %% Main System
+    subgraph "Gym Management System"
+        Auth{Authentication\n& Authorization}
+        
+        %% Dashboards
+        AdminDashboard[Admin Dashboard]
+        TrainerDashboard[Trainer Dashboard]
+        MemberDashboard[Member Dashboard]
+
+        %% Admin Actions
+        ManagePlans[Manage Membership Plans]
+        ManageUsers[Manage Users & Trainers]
+        ViewAll[View All System Data]
+
+        %% Trainer Actions
+        ViewTrainees[View Assigned Members]
+        ViewWorkload[View Trainer Workload]
+        
+        %% Member Actions
+        SubPlan[Subscribe to Membership Plan]
+        MakePayment[Make Payment]
+        LogAttend[Log Attendance]
+        LogWorkout[Log Workout Session]
+        LogProgress[Track Progress & BMI]
+    end
+
+    %% Authentication Flow
+    Admin --> Auth
+    TrainerUser --> Auth
+    MemberUser --> Auth
+
+    Auth -->|Role: Admin| AdminDashboard
+    Auth -->|Role: Trainer| TrainerDashboard
+    Auth -->|Role: Member| MemberDashboard
+
+    %% Admin Connections
+    AdminDashboard --> ManagePlans
+    AdminDashboard --> ManageUsers
+    AdminDashboard --> ViewAll
+
+    %% Trainer Connections
+    TrainerDashboard --> ViewTrainees
+    TrainerDashboard --> ViewWorkload
+
+    %% Member Connections
+    MemberDashboard --> SubPlan
+    MemberDashboard --> MakePayment
+    MemberDashboard --> LogAttend
+    MemberDashboard --> LogWorkout
+    MemberDashboard --> LogProgress
+
+    %% Internal Data Flow
+    ManagePlans -.->|Defines Plans for| SubPlan
+    ManageUsers -.->|Assigns| ViewTrainees
+    LogWorkout -.->|Impacts| LogProgress

@@ -1,0 +1,5 @@
+id,member_id,amount,payment_date,payment_method,status
+1,4,12000.00,2026-04-22,cash,Paid
+2,5,10000.00,2026-04-22,cash,Pending
+3,6,10000.00,2026-04-22,cash,Paid
+4,7,5000.00,2026-04-22,cash,Pending

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Records</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: rgba(0,0,0,0.3);
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255,255,255,0.05);
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .paid {
+            color: lightgreen;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: yellow;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>💳 Payment Records</h2>
+
+<div class="container">
+
+<table>
+<tr>
+    <th>Member</th>
+    <th>Amount</th>
+    <th>Month</th>
+    <th>Status</th>
+</tr>
+
+{% for p in payments %}
+<tr>
+    <td>{{ p.member.name }}</td>
+    <td>₹ {{ p.amount }}</td>
+    <td>{{ p.month }}</td>
+    <td>
+        {% if p.status == "Paid" %}
+            <span class="paid">✔ Paid</span>
+        {% else %}
+            <span class="pending">⏳ Pending</span>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

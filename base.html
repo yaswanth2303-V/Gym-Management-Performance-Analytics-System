@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gym System</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial;
+    background:#0f172a;
+    color:white;
+}
+
+.sidebar {
+    width:220px;
+    height:100vh;
+    position:fixed;
+    background:#1e293b;
+    padding:20px;
+}
+
+.sidebar a {
+    display:block;
+    color:white;
+    padding:10px;
+    text-decoration:none;
+    margin:5px 0;
+}
+
+.sidebar a:hover {
+    background:#334155;
+}
+
+.main {
+    margin-left:240px;
+    padding:20px;
+}
+
+.card {
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>🏋️ Gym</h2>
+
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'member_list' %}">Members</a>
+    <a href="{% url 'workout_list' %}">Workouts</a>
+    <a href="{% url 'progress_list' %}">Progress</a>
+    <a href="{% url 'payment_list' %}">Payments</a>
+    <a href="{% url 'analytics' %}">Analytics</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</div>
+
+<div class="main">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

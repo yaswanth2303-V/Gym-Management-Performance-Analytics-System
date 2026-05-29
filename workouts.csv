@@ -1,0 +1,7 @@
+id,member_id,date,exercise_name,category,sets,reps,weight
+1,5,2026-04-23,chest workout,chest,3,45,12.5
+2,5,2026-04-23,shoulder workout,shoulders,3,45,10.0
+3,5,2026-04-23,bicep workout,biceps,3,45,10.0
+4,5,2026-04-23,tricep,triceps,3,45,10.0
+5,5,2026-04-23,back workout,back,3,45,20.0
+6,5,2026-04-23,leg workout,legs,3,45,100.0

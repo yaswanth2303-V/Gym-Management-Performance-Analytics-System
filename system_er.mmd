@@ -1,0 +1,53 @@
+erDiagram
+    USER ||--o| TRAINER : "can be"
+    USER ||--o| MEMBER : "can be"
+    
+    TRAINER ||--o{ MEMBER : "trains"
+    TRAINER ||--o{ TRAINER_WORKLOAD : "logs"
+    
+    MEMBERSHIP_PLAN ||--o{ MEMBER : "subscribed by"
+    
+    MEMBER ||--o{ PAYMENT : "makes"
+    MEMBER ||--o{ ATTENDANCE : "records"
+    MEMBER ||--o{ WORKOUT : "logs"
+    MEMBER ||--o{ PROGRESS : "tracks"
+
+    USER {
+        string role "Admin/Trainer/Member"
+        string username
+    }
+    
+    MEMBER {
+        string status "Active/Inactive"
+        date join_date
+        float bmi
+    }
+
+    TRAINER {
+        string specialization
+        string phone
+    }
+    
+    MEMBERSHIP_PLAN {
+        string plan_name
+        int duration_months
+        decimal price
+    }
+    
+    PAYMENT {
+        decimal amount
+        string status "Paid/Pending"
+    }
+
+    WORKOUT {
+        string category
+        string exercise_name
+        int sets
+        int reps
+    }
+    
+    PROGRESS {
+        float weight
+        float body_fat
+        string goal
+    }

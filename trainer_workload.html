@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Trainer Workload</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #42275a, #734b6d);
+    color: white;
+    padding: 20px;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2 {
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📊 Trainer Workload</h2>
+
+<div class="card">
+<table>
+<tr>
+<th>Trainer</th>
+<th>Members</th>
+<th>Status</th>
+</tr>
+
+{% for t in trainers %}
+<tr>
+<td>{{ t.name }}</td>
+<td>{{ t.total_members }}</td>
+<td>{{ t.status }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+<h2>📉 Workload Chart</h2>
+
+<div class="card">
+<canvas id="workloadChart"></canvas>
+</div>
+
+</div>
+
+<script>
+new Chart(document.getElementById('workloadChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ labels|safe }},
+        datasets: [{
+            label: 'Members per Trainer',
+            data: {{ data|safe }},
+            borderWidth: 1
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

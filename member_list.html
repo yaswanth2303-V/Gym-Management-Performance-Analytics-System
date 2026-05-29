@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Members List</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #141e30, #243b55);
+        padding: 30px;
+        color: #333;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #243b55;
+    }
+
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        align-items: center;
+    }
+
+    .add-btn {
+        background: #28a745;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .add-btn:hover {
+        background: #218838;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 10px;
+    }
+
+    th {
+        background: #243b55;
+        color: white;
+        padding: 12px;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+        font-size: 13px;
+    }
+
+    tr:hover {
+        background: #f1f5ff;
+    }
+
+    .btn {
+        padding: 6px 10px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+        margin: 2px;
+    }
+
+    .edit {
+        background: #007bff;
+        color: white;
+        text-decoration: none;
+    }
+
+    .delete {
+        background: #dc3545;
+        color: white;
+    }
+
+    .checkin {
+        background: #ffc107;
+        color: black;
+    }
+
+    form {
+        display: inline;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <h2>🏋️ Members List</h2>
+        <a class="add-btn" href="{% url 'add_member' %}">+ Add Member</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Plan</th>
+            <th>Height</th>
+            <th>Weight</th>
+            <th>BMI</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for m in members %}
+        <tr>
+            <td>{{ m.id }}</td>
+            <td>{{ m.name }}</td>
+            <td>{{ m.phone }}</td>
+            <td>{{ m.email }}</td>
+            <td>{{ m.plan }}</td>
+            <td>{{ m.height }}</td>
+            <td>{{ m.weight }}</td>
+            <td>{{ m.bmi }}</td>
+
+            <td>
+                <a class="btn edit" href="{% url 'update_member' m.id %}">Edit</a>
+
+                <form action="{% url 'delete_member' m.id %}" method="POST">
+                    {% csrf_token %}
+                    <button class="btn delete" type="submit">Delete</button>
+                </form>
+
+                <form action="{% url 'mark_attendance' m.id %}" method="POST">
+                    {% csrf_token %}
+                    <button class="btn checkin" type="submit">Check-in</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

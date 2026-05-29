@@ -1,0 +1,116 @@
+flowchart TD
+    %% ── Top-level Actors ──────────────────────────────────────────
+    Admin[Admin]
+    Trainer[Trainer]
+    Members[Members]
+
+    %% ── Central Module ────────────────────────────────────────────
+    AdminDash[Admin Dashboard]
+
+    %% ── Feature Modules ──────────────────────────────────────────
+    subgraph MemberMod["Member Module"]
+        MM1[Register Member]
+        MM2[View Member Profile]
+        MM3[Update Member Details]
+        MM4[Assign Membership Plan]
+        MM5[Track BMI & Health]
+    end
+
+    subgraph TrainerMod["Trainer Module"]
+        TM1[Manage Trainer Profiles]
+        TM2[Assign Members to Trainer]
+        TM3[View Trainer Workload]
+        TM4[Monitor Sessions per Day]
+    end
+
+    subgraph PlanMod["Membership Plan Module"]
+        PM1[Create / Edit Plans]
+        PM2[Set Duration & Price]
+        PM3[Assign Plans to Members]
+    end
+
+    subgraph AttendMod["Attendance Module"]
+        AM1[Mark Check-in]
+        AM2[View Attendance History]
+        AM3[Generate Attendance Reports]
+    end
+
+    subgraph WorkoutMod["Workout Module"]
+        WM1[Log Exercise Sessions]
+        WM2[Track Sets, Reps & Weight]
+        WM3[View Workout History]
+        WM4[Filter by Category]
+    end
+
+    subgraph ProgressMod["Health & Progress Module"]
+        PRM1[Record Weight & Height]
+        PRM2[Calculate BMI]
+        PRM3[Set Fitness Goals]
+        PRM4[View Progress Charts]
+    end
+
+    subgraph PaymentMod["Payment Module"]
+        PAM1[Record Payment]
+        PAM2[Set Payment Status]
+        PAM3[View Payment History]
+        PAM4[Generate Invoices]
+    end
+
+    subgraph ReportMod["Reports & Analytics"]
+        RM1[Member Reports]
+        RM2[Revenue Reports]
+        RM3[Attendance Reports]
+        RM4[Trainer Workload Reports]
+    end
+
+    %% ── Databases ────────────────────────────────────────────────
+    UserDB[(User &\nProfile Database)]
+    PlanDB[(Membership\nPlan Records)]
+    AttendDB[(Attendance\nRecords)]
+    WorkoutDB[(Workout\nRecords)]
+    ProgressDB[(Progress &\nHealth Records)]
+    PaymentDB[(Payment\nRecords)]
+
+    %% ── Top-Level Connections ─────────────────────────────────────
+    Admin --> AdminDash
+    Trainer --> TrainerMod
+    Members --> AttendMod
+    Members --> WorkoutMod
+    Members --> ProgressMod
+
+    AdminDash --> MemberMod
+    AdminDash --> TrainerMod
+    AdminDash --> PlanMod
+    AdminDash --> AttendMod
+    AdminDash --> PaymentMod
+    AdminDash --> ReportMod
+
+    %% ── Module Interconnections ───────────────────────────────────
+    PlanMod --> MemberMod
+    TrainerMod --> MemberMod
+    AttendMod --> ReportMod
+    WorkoutMod --> ProgressMod
+    PaymentMod --> ReportMod
+
+    %% ── Module to Database ────────────────────────────────────────
+    MemberMod --- UserDB
+    TrainerMod --- UserDB
+    PlanMod --- PlanDB
+    AttendMod --- AttendDB
+    WorkoutMod --- WorkoutDB
+    ProgressMod --- ProgressDB
+    PaymentMod --- PaymentDB
+    ReportMod --- UserDB
+    ReportMod --- PaymentDB
+    ReportMod --- AttendDB
+
+    %% ── Styling ──────────────────────────────────────────────────
+    style AdminDash fill:#e6f0ff,stroke:#3366cc,stroke-width:2px
+    style MemberMod fill:#f0fff4,stroke:#2d8a4e
+    style TrainerMod fill:#fff7e6,stroke:#cc7700
+    style PlanMod fill:#f0f0ff,stroke:#5555cc
+    style AttendMod fill:#fff0f0,stroke:#cc3333
+    style WorkoutMod fill:#f0ffff,stroke:#009999
+    style ProgressMod fill:#fffdf0,stroke:#999900
+    style PaymentMod fill:#fdf0ff,stroke:#993399
+    style ReportMod fill:#f0f8ff,stroke:#336699

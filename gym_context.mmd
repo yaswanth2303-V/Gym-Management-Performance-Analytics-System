@@ -1,0 +1,18 @@
+flowchart TD
+    Admin[Admin]
+    Trainer[Trainer]
+    Manager[Manager]
+    Member[Member]
+    
+    System((Gym Management\nSystem))
+    
+    Admin ----> System
+    Trainer ----> System
+    Manager ----> System
+    Member ----> System
+
+    style System fill:#fff,stroke:#000,stroke-width:2px
+    style Admin fill:#fff,stroke:#000,stroke-width:1px
+    style Trainer fill:#fff,stroke:#000,stroke-width:1px
+    style Manager fill:#fff,stroke:#000,stroke-width:1px
+    style Member fill:#fff,stroke:#000,stroke-width:1px

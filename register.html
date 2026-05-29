@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gym Register</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(15,23,42,.85),rgba(15,23,42,.9)),
+    url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop') center/cover;
+    overflow:hidden;
+}
+
+.card{
+    width:400px;
+    background:rgba(15,23,42,0.78);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(16px);
+    border-radius:24px;
+    padding:35px;
+    color:white;
+    box-shadow:0 15px 40px rgba(0,0,0,0.45);
+}
+
+.logo{
+    width:70px;
+    height:70px;
+    background:linear-gradient(135deg,#3b82f6,#9333ea);
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    font-size:32px;
+    margin-bottom:18px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:5px;
+    font-size:28px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#94a3b8;
+    margin-bottom:30px;
+    font-size:14px;
+}
+
+.input-box{
+    margin-bottom:18px;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:8px;
+    font-size:14px;
+    color:#cbd5e1;
+}
+
+.input-box input,
+.input-box select{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#1e293b;
+    color:white;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.input-box input:focus,
+.input-box select:focus{
+    border:1px solid #3b82f6;
+    box-shadow:0 0 0 3px rgba(59,130,246,0.2);
+}
+
+.input-box input::placeholder{
+    color:#94a3b8;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#3b82f6,#2563eb);
+    color:white;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(37,99,235,0.35);
+}
+
+.error{
+    margin-top:15px;
+    background:rgba(239,68,68,0.15);
+    border:1px solid rgba(239,68,68,0.4);
+    color:#fca5a5;
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    font-size:14px;
+}
+
+.login-link{
+    text-align:center;
+    margin-top:22px;
+    color:#cbd5e1;
+    font-size:14px;
+}
+
+.login-link a{
+    color:#60a5fa;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.login-link a:hover{
+    text-decoration:underline;
+}
+
+@media(max-width:480px){
+
+.card{
+    width:92%;
+    padding:25px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="logo">🏋️</div>
+
+<h2>Create Account</h2>
+<p class="subtitle">Join the Gym Management System</p>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="input-box">
+<label>Username</label>
+<input type="text" name="username" placeholder="Enter username" required>
+</div>
+
+<div class="input-box">
+<label>Password</label>
+<input type="password" name="password" placeholder="Enter password" required>
+</div>
+
+<div class="input-box">
+<label>Role</label>
+<select name="role" required>
+<option value="">Select Role</option>
+<option value="member">Member</option>
+<option value="trainer">Trainer</option>
+<option value="admin">Admin</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Admin Code</label>
+<input type="text" name="admin_code" placeholder="Required only for admin">
+</div>
+
+<button type="submit">
+Create Account
+</button>
+
+</form>
+
+{% if error %}
+<div class="error">
+{{ error }}
+</div>
+{% endif %}
+
+<div class="login-link">
+Already have an account?
+<a href="{% url 'login' %}">Login</a>
+</div>
+
+</div>
+
+</body>
+</html>

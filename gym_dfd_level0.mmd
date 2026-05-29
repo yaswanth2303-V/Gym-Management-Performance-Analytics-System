@@ -1,0 +1,25 @@
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#e0e7ff', 'primaryBorderColor': '#4f46e5', 'lineColor': '#334155', 'fontSize': '15px'}}}%%
+flowchart LR
+    %% ── External Entities ──────────────────────────────────────
+    Admin["👤  Admin"]
+    Member["👤  Member"]
+    Trainer["👤  Trainer"]
+
+    %% ── Central Process (Circle = DFD Process) ─────────────────
+    GMS(("  0  \nGym Management\nSystem  "))
+
+    %% ── Data Flows ──────────────────────────────────────────────
+    Admin      -->|"Login Credentials\nSystem Config\nMgmt Commands"| GMS
+    GMS        -->|"Analytics Reports\nDashboard Data\nAlerts"| Admin
+
+    Member     -->|"Registration Data\nAttendance Check-in\nPayment Info\nWorkout Logs"| GMS
+    GMS        -->|"Membership Details\nProgress Reports\nPayment Receipts"| Member
+
+    Trainer    -->|"Session Logs\nMember Feedback\nWorkload Updates"| GMS
+    GMS        -->|"Member Assignments\nSchedule\nWorkload Reports"| Trainer
+
+    %% ── Styles ──────────────────────────────────────────────────
+    style Admin   fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a,font-weight:bold
+    style Member  fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d,font-weight:bold
+    style Trainer fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f,font-weight:bold
+    style GMS     fill:#ede9fe,stroke:#7c3aed,stroke-width:3px,color:#4c1d95,font-weight:bold
